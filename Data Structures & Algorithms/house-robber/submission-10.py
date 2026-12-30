@@ -1,0 +1,23 @@
+class Solution:
+    def rob(self, nums: List[int]) -> int:
+        if len(nums) == 1:
+            return nums[0]
+        if len(nums) == 2:
+            return max(nums[1], nums[0])
+        if len(nums) == 3:
+            return max(nums[0]+nums[2], nums[1])
+
+        dp = [max(nums[1], nums[0]), nums[0]+nums[2]]
+
+        i = 3
+        while i < len(nums):
+            curr = max(dp[0]+nums[i], dp[1])
+            dp[0] = dp[1]
+            dp[1] = max(dp[1], curr)
+            i+=1
+
+        return max(dp[0], dp[1])
+
+
+        
+        
